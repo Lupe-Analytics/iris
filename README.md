@@ -38,4 +38,4 @@ It contains no keys, tokens or mail, but read it before you share it.
     iris service uninstall
     rm ~/.local/bin/iris
 
-Your data stays in `~/Library/Application Support/Iris` until you delete that folder. Also remove Iris from your Google account under Security → Third-party connections.
+Your data stays in `~/Library/Application Support/Iris`. Keep that folder if you may install Iris again: a fresh setup after deleting it currently fails with "the pinned public key does not belong to the Secure Enclave key" (we're fixing this). Also remove Iris from your Google account under Security → Third-party connections.
