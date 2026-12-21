@@ -6,13 +6,15 @@ This repository only holds the downloads for beta testers. The source code is no
 
 ## Install
 
+Step by step with screenshots: [iris.lupeanalytics.com/install.html](https://iris.lupeanalytics.com/install.html)
+
 You need a Mac with macOS 14 or newer. Open **Terminal** (Applications → Utilities) and paste:
 
     curl -fsSL https://iris.lupeanalytics.com/install.sh | sh
 
 No administrator password is needed. The installer downloads the latest release from this page, checks its checksum, and starts the setup:
 
-- Your browser opens to connect a Google account. Google warns that it has **not verified the app**: choose **Advanced**, then continue to Iris.
+- Your browser opens to connect a Google account. Google warns that it has **not verified the app**: click **Go to Iris (unsafe)** at the end of the red box, then **Continue**. [Why that is safe here](https://iris.lupeanalytics.com/install.html#unverified).
 - Connecting, adding an agent and granting access ask for **Touch ID** (or your login password).
 - Iris is not yet signed by Apple. If macOS says it "cannot be verified", stop and tell us; please don't change your security settings.
 
@@ -38,7 +40,7 @@ does not count. Otherwise give me the exact command to paste into Terminal
 2. (Claude) Install Iris with exactly this command and nothing else:
    curl -fsSL https://iris.lupeanalytics.com/install.sh | sh
    My browser opens to connect my Google account. Google warns that the app is
-   not verified: I choose "Advanced", then continue, and confirm with Touch ID.
+   not verified: I click "Go to Iris (unsafe)", then Continue, and confirm with Touch ID.
 3. (me) I create a Gmail label "Iris-Test" and a Drive folder "Iris-Test" with a
    few test items. Then I run these two commands myself in Terminal; don't run
    them for me:
