@@ -20,6 +20,49 @@ To update, run the same line again. After an update, macOS may ask once more whe
 
 If something is unclear, paste what Terminal shows into Claude and ask, or ask us.
 
+## Install with Claude's help
+
+Paste this into Claude (Claude Desktop, Claude Code or Cowork). If Claude can run Terminal commands it does the steps marked (Claude); otherwise it tells you what to paste. You run the steps that give access yourself: they ask for Touch ID and create the agent's key, which then stays in your Keychain and never appears in the chat.
+
+```text
+I'd like to install Iris, a beta tool for my Mac that gives AI agents read-only
+access to selected Gmail and Google Drive data, and connect it to Claude.
+Instructions: https://github.com/Lupe-Analytics/iris
+
+Please help me step by step. If you can run Terminal commands on my Mac, run the
+steps marked (Claude). Otherwise tell me exactly what to paste into Terminal
+(Applications > Utilities > Terminal), one step at a time, and wait for my output.
+
+1. (Claude) Check my macOS version with `sw_vers -productVersion`; it must be 14 or newer.
+2. (Claude) Install Iris with exactly this command and nothing else:
+   curl -fsSL https://iris.lupeanalytics.com/install.sh | sh
+   My browser opens to connect my Google account. Google warns that the app is
+   not verified: I choose "Advanced", then continue, and confirm with Touch ID.
+3. (me) I create a Gmail label "Iris-Test" and a Drive folder "Iris-Test" with a
+   few test items. Then I run these two commands myself in Terminal; don't run
+   them for me:
+   ~/.local/bin/iris agent add claude --keychain
+   ~/.local/bin/iris grant add --agent claude --mail 'label:Iris-Test' --drive-folder Iris-Test --expires 7d
+4. (Claude) Connect Iris to Claude:
+   - Claude Desktop: add this under "mcpServers" in
+     ~/Library/Application Support/Claude/claude_desktop_config.json, keeping
+     everything else in the file, with my real home folder (from `echo $HOME`):
+     "iris": { "command": "<my home folder>/.local/bin/iris", "args": ["mcp", "--agent", "claude"] }
+     Then I quit Claude Desktop completely (Cmd+Q) and open it again.
+   - Claude Code (if I use it):
+     claude mcp add --scope user iris -- ~/.local/bin/iris mcp --agent claude
+5. (Claude) Run `~/.local/bin/iris doctor` and show me the result.
+
+Rules:
+- Never change macOS security settings, never turn off Gatekeeper, never use sudo.
+  If macOS says Iris "cannot be verified", stop and tell me.
+- Don't approve, or tell me to approve, a Keychain prompt I didn't start myself.
+- Don't run `iris agent`, `iris grant`, `iris requests` or `iris connect`; I do those.
+- If something fails, show me the exact error. Don't try workarounds.
+```
+
+Then try it in Claude: *"Use Iris: list my grants, read the newest email in Iris-Test, then try to read my newest inbox email."* The first read should work and the second should be refused. `iris log tail` in Terminal shows both.
+
 ## Good to know
 
 - Content that Iris passes to your agent may be sent to that agent's AI provider. Iris limits what the agent can read; it does not control where the agent sends it.
